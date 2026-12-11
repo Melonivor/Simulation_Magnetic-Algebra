@@ -75,8 +75,8 @@ fp = np.array([0,1,0])
 fieldP = np.array([fp, fp, fp])
 
 ## locations of the actuating Magnets as Row Vectors
-magP = np.array([[1,2,0],
-                 [-2,0,0],
+magP = np.array([[2,-2,0],
+                 [-3,0,0],
                  [-2,1,0]])
 
 ## relative locations between the bot and the Magnets
@@ -328,7 +328,10 @@ for k in range(0,len(maxWhich_A)):
 # %% Pick the analytic-max
 
 AnalyticMax = np.max([charlen, Max_Force_A, Max_Force_B])
+print('maximal Analytic Force = ', AnalyticMax)
 print('Error in the Magnitude of max_Force = ', abs(AnalyticMax - maxEigenForce))
+
+
 
 if AnalyticMax == charlen:
     print('Det[FF] = 0')
@@ -338,7 +341,7 @@ if AnalyticMax == charlen:
     
 if AnalyticMax == Max_Force_A:
     print('max is in Set A', maxWhere_A)
-    MagFile.write(f'max is in Set A: {maxWhere_A} \n')
+    MagFile.write(f'max is in Set A: {np.squeeze(maxWhere_A)} \n')
     DistMatrix = np.zeros([len(maxWhere_A),len(WorstEignConfig)])
     Distance = np.zeros(len(maxWhere_A))
     for i in range(0,len(maxWhere_A)):
@@ -347,11 +350,12 @@ if AnalyticMax == Max_Force_A:
         Distance[i] = np.min(DistMatrix[i,:])
     print('Position Error in terms of Distance = ', np.max(Distance))
     
+    
         
         
 if AnalyticMax == Max_Force_B:
     print('max is in Set B', maxWhere_B)
-    MagFile.write(f'max is in Set B: {maxWhere_B} \n')
+    MagFile.write(f'max is in Set B: {np.squeeze(maxWhere_B)} \n')
     DistMatrix = np.zeros([len(maxWhere_B),len(WorstEignConfig)])
     Distance = np.zeros(len(maxWhere_B))
     for i in range(0,len(maxWhere_B)):
@@ -369,28 +373,46 @@ if AnalyticMax == Max_Force_B:
 
 
 #%% Output to Files
+
+MagFile.write(f'maximal Analytic Force is {AnalyticMax}.\n')
 MagFile.write('\n')
 
 
+
+
 print('Maximal aligned Force =', maxAlgnForce, file = MagFile)
+WorstAlgnConfig = np.squeeze(transpose(WorstAlgnConfig))
 print('Worst aligned Configuration:', WorstAlgnConfig, file = MagFile)
 MagFile.write('\n')
 
 print('Maximal EigenForce = ', maxEigenForce, file = MagFile)
+WorstEignConfig = np.squeeze(transpose(WorstEignConfig))
 print('Worst EigenConfiguration:', WorstEignConfig, file = MagFile)
 MagFile.write('\n')
 
 
-print('Error between max_eigenforce and max_alignedforce = \n', 
-      abs(maxEigenForce - maxAlgnForce), file = MagFile)
+print('Error between max_AnalyticForce and max_eigenforce = ', 
+      abs(AnalyticMax - maxEigenForce), file = MagFile)
+print('Position Error between max_AnylyticForce and max_eigenforce = ', 
+      np.max(Distance), file=MagFile)
 MagFile.write('\n')
 
-print('Error in Position between max_eigenforce and max_alignedforce = \n',
+print('Error between max_eigenforce and max_alignedforce = ', 
+      abs(maxEigenForce - maxAlgnForce), file = MagFile)
+#MagFile.write('\n')
+print('Position Error between max_eigenforce and max_alignedforce = ',
       np.max(DistMatrix), file = MagFile)
 MagFile.write('\n')
 
-print('Error in the Magnitude of max_Force = \n', 
-      abs(AnalyticMax - maxEigenForce), file = MagFile)
+MagFile.write('\n')
+MagFile.write('\n')
+print('Points sampled on the unit Sphere: [3 by n matrix] \n', Moment, file = MagFile)
+
+
+
+
+
+
 
 
 MagFile.close()
