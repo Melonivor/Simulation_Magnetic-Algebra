@@ -1,0 +1,26 @@
+This file contains the outputs of the simulation. 
+ 
+max is in Set B: [-0.99892797 -0.0462915   0.        ] 
+maximal Analytic Force is 0.14498154787732623.
+
+Maximal aligned Force = 0.1449681085633486
+Worst aligned Configuration: [2822 4778]
+
+Maximal EigenForce =  0.14497713410727392
+Worst EigenConfiguration: [2822 4778 4931]
+
+Error between max_AnalyticForce and max_eigenforce =  4.413770052308363e-06
+Position Error between max_AnylyticForce and max_eigenforce =  0.00974919893836723
+
+Error between max_eigenforce and max_alignedforce =  9.025543925317292e-06
+Position Error between max_eigenforce and max_alignedforce =  0.014513840240425199
+
+
+
+Points sampled on the unit Sphere: [3 by n matrix] 
+ [[-0.47355284  0.66577491  0.75600121 ...  0.54232147 -0.00461201
+  -0.2343595 ]
+ [ 0.80216072  0.59595773  0.55297682 ... -0.34311255 -0.99899011
+   0.96573635]
+ [-0.36371126  0.44897455  0.35025534 ... -0.76691668  0.04469329
+  -0.11148514]]
